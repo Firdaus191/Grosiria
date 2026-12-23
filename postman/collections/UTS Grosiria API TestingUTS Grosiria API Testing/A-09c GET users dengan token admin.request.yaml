@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/users"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("A-09c status 200", function () { pm.response.to.have.status(200); });
+      pm.test("A-09c 3 user seeder & points_balance", function () {
+        const j = pm.response.json();
+        const list = Array.isArray(j) ? j : (j.data || []);
+        pm.expect(list.length).to.eql(3);
+        list.forEach(function (u) { pm.expect(u).to.have.property("points_balance"); });
+      });
+    language: text/javascript
+order: 6000

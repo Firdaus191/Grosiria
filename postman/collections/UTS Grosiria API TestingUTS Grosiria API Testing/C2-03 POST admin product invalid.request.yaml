@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/products"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"category_id":{{category_id}},"name":"","price":-1,"stock":-5}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("C2-03 status 422", function () { pm.response.to.have.status(422);
+      });
+    language: text/javascript
+order: 15000

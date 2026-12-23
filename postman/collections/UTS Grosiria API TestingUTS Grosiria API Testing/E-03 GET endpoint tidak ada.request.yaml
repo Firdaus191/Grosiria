@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/no-such-endpoint"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("E-03 status 404", function () { pm.response.to.have.status(404); });
+      pm.test("E-03 respons JSON", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 20000

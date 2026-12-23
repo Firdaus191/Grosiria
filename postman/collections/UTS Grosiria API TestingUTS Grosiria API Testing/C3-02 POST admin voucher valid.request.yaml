@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/vouchers"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"code":"QA-VCH-{{$timestamp}}","title":"Voucher QA
+    {{$timestamp}}","description":"Voucher uji
+    otomatis","discount_type":"fixed","discount_value":1000,"min_purchase_amount":0,"quota":10,"start_date":"2026-12-23
+    00:00:00","end_date":"2027-01-23 23:59:59","is_active":true}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("C3-02 status 201", function () { pm.response.to.have.status(201); });
+      pm.test("C3-02 simpan id voucher", function () {
+        const j = pm.response.json();
+        const id = (j.data || j).id;
+        pm.expect(id).to.exist;
+        pm.collectionVariables.set("voucher_id", String(id));
+      });
+    language: text/javascript
+order: 17000

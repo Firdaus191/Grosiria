@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/categories"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("E-02 status 405", function () { pm.response.to.have.status(405); });
+      pm.test("E-02 respons JSON", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 19000

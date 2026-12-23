@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/categories"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"name":"QA Category
+    {{qa_ts}}","slug":"qa-category-{{qa_ts}}","is_active":true}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("qa_ts", String(Date.now()));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("C1-02 status 201", function () { pm.response.to.have.status(201); });
+      pm.test("C1-02 simpan id kategori", function () {
+        const j = pm.response.json();
+        const id = (j.data || j).id;
+        pm.expect(id).to.exist;
+        pm.collectionVariables.set("category_id", String(id));
+        pm.collectionVariables.set("category_delete_id", String(id));
+      });
+    language: text/javascript
+order: 9000

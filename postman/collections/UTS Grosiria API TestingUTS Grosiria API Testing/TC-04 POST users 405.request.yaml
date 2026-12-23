@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/users"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("TC-04 status 405", function () { pm.response.to.have.status(405);
+      });
+    language: text/javascript
+order: 25000

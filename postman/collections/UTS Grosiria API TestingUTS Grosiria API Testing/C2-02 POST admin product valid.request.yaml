@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/products"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"category_id":{{category_id}},"sku":"QA-PRD-{{$timestamp}}","name":"QA
+    Product
+    {{$timestamp}}","slug":"qa-product-{{$timestamp}}","description":"Produk uji
+    QA","base_price":15000,"discount_price":13500,"stock":10,"unit":"pcs","is_active":true}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("C2-02 status 201", function () { pm.response.to.have.status(201); });
+      pm.test("C2-02 simpan id produk", function () {
+        const j = pm.response.json();
+        const id = (j.data || j).id;
+        pm.expect(id).to.exist;
+        pm.collectionVariables.set("product_id", String(id));
+      });
+    language: text/javascript
+order: 14000

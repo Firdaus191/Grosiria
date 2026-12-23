@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/products/{{product_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"stock":11}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("C2-06 status 200", function () { pm.response.to.have.status(200); });
+      pm.test("C2-06 stock = 11", function () {
+        const j = pm.response.json();
+        pm.expect((j.data || j).stock).to.eql(11);
+      });
+    language: text/javascript
+order: 16000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/categories/{{category_delete_id}}"
+method: DELETE
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("C1-08 status 204", function () { pm.response.to.have.status(204);
+      });
+    language: text/javascript
+order: 21000

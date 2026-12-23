@@ -1,0 +1,36 @@
+$kind: collection
+description: ""
+variables:
+  - key: admin_token
+    value: ""
+    disabled: false
+    secret: false
+  - key: auth_secret_16w8
+    secret: true
+    disabled: false
+  - key: base_url
+    value: ""
+    disabled: false
+  - key: qa_ts
+    value: ""
+    disabled: false
+  - key: category_id
+    value: ""
+    disabled: false
+  - key: category_delete_id
+    value: ""
+    disabled: false
+  - key: voucher_id
+    value: ""
+    disabled: false
+  - key: product_id
+    value: ""
+    disabled: false
+auth:
+  - id: 47876a59-83b9-4198-88c6-ffa6495408c8
+    type: apikey
+    name: apikey auth
+    credentials:
+      in: header
+      key: Accept
+      value: "{{auth_secret_16w8}}"

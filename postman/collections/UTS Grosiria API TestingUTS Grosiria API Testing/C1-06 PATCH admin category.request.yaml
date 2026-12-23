@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/categories/{{category_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"name":"QA Category {{qa_ts}} Updated"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("C1-06 status 200", function () { pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 13000

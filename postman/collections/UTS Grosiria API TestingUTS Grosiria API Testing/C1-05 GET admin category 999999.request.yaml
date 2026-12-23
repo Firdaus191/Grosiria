@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/categories/999999"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("C1-05 status 404", function () { pm.response.to.have.status(404); });
+      pm.test("C1-05 respons JSON", function () { pm.response.to.be.json; });
+    language: text/javascript
+order: 12000

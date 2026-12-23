@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/admin/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"email":"admin@grosiria.test","password":"password123"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("A-07 status 200", function () { pm.response.to.have.status(200); });
+      pm.test("A-07 token tersedia", function () {
+        const j = pm.response.json();
+        pm.expect(j.token).to.be.a("string").and.not.empty;
+        pm.collectionVariables.set("admin_token", j.token);
+      });
+    language: text/javascript
+order: 3000
